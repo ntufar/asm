@@ -4,35 +4,41 @@ This project contains a simple Intel Assembly program for Windows that displays 
 
 ## Files
 
-- `hello.asm` - Main assembly source code
-- `build.bat` - Build script for compilation and linking
+- `hello.asm` - MASM assembly source code
+- `hello_nasm.asm` - NASM assembly source code
+- `hello_simple.asm` - Simplified MASM assembly source code
+- `build_all.bat` - Unified build script for all assembly files
 - `README.md` - This documentation file
 
 ## Prerequisites
 
-To build and run this application, you need:
+To build and run this application, you may need:
 
-1. **Microsoft Macro Assembler (MASM)** - Available with:
-   - Visual Studio (any recent version)
-   - Windows SDK
-   - Standalone MASM installation
-
-2. **Windows Command Prompt or PowerShell**
+1.  **Microsoft Macro Assembler (MASM)** - Available with:
+    *   Visual Studio (any recent version)
+    *   Windows SDK
+    *   Standalone MASM installation
+2.  **NASM (Netwide Assembler)** - Download from [https://www.nasm.us/](https://www.nasm.us/)
+3.  **GCC (GNU Compiler Collection)** - For linking NASM output (e.g., from MinGW-w64)
+4.  **Windows Command Prompt or PowerShell**
 
 ## Building the Application
 
-1. Open Command Prompt or PowerShell
-2. Navigate to the project directory
-3. Run the build script:
-   ```
-   build.bat
-   ```
+1.  Open Command Prompt or PowerShell.
+2.  Navigate to the project directory.
+3.  Run the unified build script:
+    ```
+    build_all.bat
+    ```
+4.  Follow the on-screen prompts to select which assembly file you wish to build. The script will automatically detect the necessary tools (MASM, NASM, GCC) and guide you if any are missing.
 
-The build script will:
-- Check if MASM is available
-- Assemble the source code (`hello.asm`)
-- Link the object file to create an executable
-- Clean up intermediate files
+The `build_all.bat` script will:
+*   Present options for building `hello.asm` (MASM), `hello_nasm.asm` (NASM + GCC), or `hello_simple.asm` (MASM).
+*   Check for the availability of `ml.exe` (MASM), `nasm.exe` (NASM), and `gcc.exe`.
+*   Assemble and link the selected source code.
+*   Clean up intermediate object files.
+*   Report success or failure.
+
 
 ## Running the Application
 
