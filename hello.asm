@@ -23,17 +23,36 @@ includelib user32.lib
     hStdOut dd ?                           ; Handle to standard output
     bytesWritten dd ?                      ; Number of bytes written
 
+    errorMsg db "ERROR: Operation failed!", 0dh, 0ah, 0
+    errorMsgLen dd $ - errorMsg - 1
+
 .code
 start:
     ; Get handle to standard output
     invoke GetStdHandle, STD_OUTPUT_HANDLE
     mov hStdOut, eax
-    
+    cmp eax, INVALID_HANDLE_VALUE
+    je error_exit
+
     ; Write the message to console
     invoke WriteConsole, hStdOut, offset msg, msgLen, offset bytesWritten, 0
-    
+    test eax, eax
+    jz error_exit
+
     ; Exit the program
     invoke ExitProcess, 0
+
+error_exit:
+    ; Print error message (fallback: use WriteConsole if possible)
+    mov eax, hStdOut
+    cmp eax, INVALID_HANDLE_VALUE
+    je skip_error_msg
+    mov edx, offset errorMsg
+    mov ecx, errorMsgLen
+    invoke WriteConsole, hStdOut, edx, ecx, offset bytesWritten, 0
+
+skip_error_msg:
+    invoke ExitProcess, 1
 
 end start
 
